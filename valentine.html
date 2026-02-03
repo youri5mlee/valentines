@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Saint-Valentin 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: pink;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    /* ❤️ 배경 하트 배경 */
+    .bg-heart {
+      position: absolute;
+      color: #c4002f;
+      font-size: 40px;
+      opacity: 0.25;
+      animation: bgFloat 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes bgFloat {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-120vh); }
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 380px;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* ❤️ 질문 하트 */
+    .heart-box {
+      position: relative;
+      width: 240px;
+      height: 220px;
+      background: #d1003f;
+      transform: rotate(-45deg);
+      margin: 40px auto 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation:
+        popIn 0.8s ease-out forwards,
+        heartbeat 1.6s infinite 0.8s;
+    }
+
+    .heart-box::before,
+    .heart-box::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 220px;
+      background: #d1003f;
+      border-radius: 50%;
+    }
+
+    .heart-box::before { top: -120px; left: 0; }
+    .heart-box::after { left: 120px; top: 0; }
+
+    .heart-box h1 {
+      transform: rotate(45deg);
+      color: white;
+      font-family: 'Dancing Script', cursive;
+      font-size: 26px;
+      padding: 10px;
+      z-index: 2;
+      line-height: 1.2;
+    }
+
+    /* Oui 누른 후 나타날 메시지 박스 */
+    #extra-message {
+      display: none;
+      background: #ff004c;
+      color: white;
+      padding: 15px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      font-size: 16px;
+      position: relative;
+      animation: popIn 0.5s ease-out;
+    }
+
+    /* 메시지 박스 꼬리 (하트 모양 느낌) */
+    #extra-message::after {
+      content: "❤";
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #ff004c;
+      font-size: 30px;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: rotate(-45deg) scale(1); }
+      25% { transform: rotate(-45deg) scale(1.05); }
+      60% { transform: rotate(-45deg) scale(1.1); }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover { transform: scale(1.1); }
+
+    #oui { background: #ff4da6; color: white; }
+    #non { background: #ccc; }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* 💥 폭죽 효과 */
+    .confetti {
+      position: absolute;
+      font-size: 24px;
+      z-index: 10;
+      animation: fireworks 1.5s ease-out forwards;
+    }
+
+    @keyframes fireworks {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) scale(0.5) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    for (let i = 0; i < 20; i++) {
+      const h = document.createElement("div");
+      h.className = "bg-heart";
+      h.innerText = "❤️";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDelay = Math.random() * 8 + "s";
+      document.body.appendChild(h);
+    }
+  </script>
+
+  <div class="card">
+    <div class="heart-box" id="mainHeart">
+      <h1 id="question">Veux-tu être mon Valentin, Siméon ? 💌</h1>
+    </div>
+
+    <div id="extra-message">
+      Hast sowieso keine Wahl 😜<br>
+      Bist meins für immer <3<br>
+      Je t'aime beaucoup tihi
+    </div>
+
+    <div id="buttons">
+      <button id="oui" onclick="ouiClick()">Oui 💖</button>
+      <button id="non" onmouseover="moveButton()">Non 🙃</button>
+    </div>
+
+    <img id="photo" src="valentine.jpg" alt="Saint-Valentin">
+
+    <iframe id="musicFrame"
+      width="0" height="0"
+      allow="autoplay"
+      style="display:none;">
+    </iframe>
+  </div>
+
+  <script>
+    function ouiClick() {
+      // 버튼 숨기기
+      document.getElementById("buttons").style.display = "none";
+      
+      // 질문 변경 및 메시지 표시
+      document.getElementById("question").innerText = "Yaaay 💘 Joyeuse Saint-Valentin, Siméon 💕";
+      document.getElementById("extra-message").style.display = "block";
+      document.getElementById("photo").style.display = "block";
+
+      // 🎵 음악 재생 (Parole Parole - Mina)
+      const music = document.getElementById("musicFrame");
+      // 유튜브 임베드 링크 (자동재생 설정)
+      music.src = "https://www.youtube.com/embed/P800U-SjE7M?autoplay=1";
+
+      // 화려한 폭죽 효과
+      explodeConfetti();
+    }
+
+    // "Non" 버튼 피하기 (재미 요소)
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      const btn = document.getElementById("non");
+      btn.style.position = "fixed";
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    function explodeConfetti() {
+      const colors = ["❤️", "💖", "✨", "🌸", "🎉", "💘"];
+      for (let i = 0; i < 100; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.innerText = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.left = "50vw";
+        piece.style.top = "50vh";
+        
+        // 사방으로 퍼지는 거리 설정
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = 200 + Math.random() * 300;
+        const x = Math.cos(angle) * velocity + "px";
+        const y = Math.sin(angle) * velocity + "px";
+        
+        piece.style.setProperty("--x", x);
+        piece.style.setProperty("--y", y);
+        
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1500);
+      }
+    }
+  </script>
+
+</body>
+</html>
